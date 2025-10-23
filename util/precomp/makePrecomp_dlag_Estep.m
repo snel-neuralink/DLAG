@@ -93,7 +93,7 @@ for j = 1:length(Tu)
     % Process all trials with length T
     nList    = find(Tall == T);
     dif      = bsxfun(@minus, [seq(nList).y], params.d); % yDim x sum(T)
-    %%%%%%%%%%%%%%%%%%%%%%%%5 Changed Code %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    % Note - Recalculated term1Mat without Rinv since R is kept zero
     term1Mat = reshape(params.C' * dif, mp*T, []);
     % term1Mat = reshape(CRinv * dif, mp*T, []); % (xDim*numGroups*T) x length(nList)
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%5

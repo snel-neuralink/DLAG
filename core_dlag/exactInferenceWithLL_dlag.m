@@ -114,9 +114,10 @@ if precompute
     precomp = makePrecomp_dlag_Estep(seq, params);
 end
 Rinv = precomp.Rinv;
-logdet_R = precomp.logdet_R;
-CRinv = precomp.CRinv;
-CRinvC = precomp.CRinvC;
+% Remove variables involving the observation noise covariance R
+% logdet_R = precomp.logdet_R;
+% CRinv = precomp.CRinv;
+% CRinvC = precomp.CRinvC;
 C = precomp.C;
 
 % Group trials of same length together
@@ -137,13 +138,13 @@ for j = 1:length(Tu)
     K_big_inv = inv(K_big);
     logdet_K_big = logdet(K_big);
     K_big = sparse(K_big);
-    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%5 Changed Code %%%%%%%%%%%%5
+    % Note - Removed observation noise variance (R) but kept variable names same for consistency 
     CRinvC_big = cell(1,T);
     [CRinvC_big{:}] = deal(C' * C);
     CRinvC = C' * C;
     % CRinvC_big = cell(1,T);
     % [CRinvC_big{:}] = deal(CRinvC);
-    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%5
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     invM = inv(K_big_inv + blkdiag(CRinvC_big{:}));
     logdet_M = logdet(K_big_inv + blkdiag(CRinvC_big{:}));
     % (xDim*numGroups) X (xDim*numGroups) Posterior covariance for each timepoint
@@ -206,10 +207,9 @@ for j = 1:length(Tu)
     
     if getLL
       % Compute data likelihood
-      %%%%%%%%%%%%%%%%%%%%%%% Changed Code %%%%%%%%%%%%%%%%%%%5
+      % Note - Observation noise variance (R) is explicitly coded as zero (instead of removing it) to be consistent with the rest of the code
       logdet_R = 0;
       Rinv = zeros(size(Rinv));
-      %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%5%%
       val = -T * logdet_R - logdet_K_big - logdet_M -...
             q * T * log(2*pi);      
       LL  = LL + length(nList) * val - sum(sum((Rinv * dif) .* dif)) +...

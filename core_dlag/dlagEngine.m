@@ -123,6 +123,7 @@ if ~parallelize
       fprintf('\nFitting DLAG model...\n');
 end
 
+%% Added outputs r2_grp1 and r2_grp2 to capture R2 values for each group to verify the model is working as expected
 [estParams, seqTrainCut, LLcut, iterTime, D, gams_across, gams_within, err_status, msg, r2_grp1,r2_grp2] ...
     = em_dlag(startParams, seqTrainCut, ...
                   'parallelize', parallelize, extraOpts{:});
@@ -132,30 +133,6 @@ end
 [seqTrain, LLtrain] = exactInferenceWithLL_dlag(seqTrain, estParams, ...
                           'getLL', true);
 
-% ==================================
-% Assess generalization performance
-% ==================================
-% if ~isempty(seqTest)
-%     xDim_total = xDim_within + xDim_across;
-%     sidx = [1, yDims(1)+1];
-%     eidx = [yDims(1), yDims(1) + yDims(2)];
-%     [seqEst, ~] = exactInferenceWithLL_dlag(seqTest, estParams);
-%     groupSeq = partitionObs(seqEst,xDim_across+xDim_within,'datafield','xsm');
-%     for groupIdx=1:length(yDims)
-%         [seqAcross, seqWithin] = partitionLatents_meanOnly(groupSeq{groupIdx}, ...
-%             xDim_across, xDim_within(groupIdx), 'xspec', 'xsm');
-%         across_seq = zeros(size(unique_seq,1), size(unique_seq,2), yDims(groupIdx));
-%         if xDim_across > 0
-%             latents_sum{groupIdx} = latents_sum(groupIdx) + estParams.C(sidx(groupIdx):eidx(groupIdx),(groupIdx-1)*xDim_total(groupIdx)+1:(groupIdx-1)*xDim_total(groupIdx)+xDim_across) * [seqAcross.xsm];
-%         end
-%         if xDim_within(groupIdx) > 0
-%             latents_sum(groupIdx) = latents_sum(groupIdx) + estParams.C(sidx(groupIdx):eidx(groupIdx),(groupIdx-1)*xDim_total(groupIdx)+1+xDim_across:(groupIdx-1)*xDim_total(groupIdx)+xDim_across+xDim_within(groupIdx)) * [seqWithin{1,1}.xsm];
-%         end
-%         latents_sum{groupIdx} = latents_sum{groupIdx} + ...
-%             estParams.d(sidx(groupIdx):eidx(groupIdx)) + ...
-%             mvnrnd(zeros(yDims(groupIdx),1), estParams.R(sidx(groupIdx):eidx(groupIdx),sidx(groupIdx):eidx(groupIdx)),length(seq.seq));
-%     end
-% end
 if ~isempty(seqTest)
   %%% Conditional statistics (leave out select populations)
     % Pairwise regression on test data
