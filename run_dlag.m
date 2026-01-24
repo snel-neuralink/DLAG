@@ -1,4 +1,4 @@
-function run_dlag(data1,data2, baseDir, runIdx, xDims_across, xDims_within1, xDims_within2, maxIters,numFolds)
+function run_dlag(data1,data2, baseDir, runIdx, xDims_across, xDims_within1, xDims_within2, maxIters,numFolds, randomSeed)
     % add path to DLAG
     % addpath(genpath(funcpath))
     
@@ -57,7 +57,7 @@ function run_dlag(data1,data2, baseDir, runIdx, xDims_across, xDims_within1, xDi
         freqParam = 10;          % Store intermediate delay and timescale estimates every freqParam EM iterations
         minVarFrac = 0.001;        % Private noise variances will not be allowed to go below this value
         verbose = true;           % Toggle printed progress updates
-        randomSeed = 0;           % Seed the random number generator, for reproducibility
+        randomSeed% = 0;           % Seed the random number generator, for reproducibility
         fitAll = true;
         saveDir = sprintf('%s/mat_results/run%03d', baseDir, runIdx);
        if ~isfolder(saveDir)
