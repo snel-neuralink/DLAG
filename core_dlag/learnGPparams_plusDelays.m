@@ -116,6 +116,12 @@ for i = 1:xDim
     end
 end
 
+%%%%%%% AA - clamp gamma under 100 ms (only for 15 ms binwidth) %%%%%%%%%%%%%
+BINWIDTH = 15; % in ms
+MAX_TAU = 100; % in ms
+min_gamma = (BINWIDTH / MAX_TAU)^2;
+gamma(gamma < min_gamma) = min_gamma;
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 res.DelayMatrix = DelayMatrix;
 res.gamma = gamma;
 res.res_iters = res_iters; % Number of optimization iterations

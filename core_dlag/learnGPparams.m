@@ -67,6 +67,14 @@ function res = learnGPparams(seq, params, varargin)
     switch params.covType
       case 'rbf'
         res.gamma(i) = exp(res_p(1));
+        %%%%%%% AA - clamp gamma under 100 ms (only for 15 ms binwidth) %%%%%%%%%%%%%
+        BINWIDTH = 15; % in ms
+        MAX_TAU = 100; % in ms
+        min_gamma = (BINWIDTH / MAX_TAU)^2;
+        if res.gamma(i) < min_gamma
+            res.gamma(i) = min_gamma;
+        end
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
       case 'tri'
         res.a(i)     = exp(res_p(1));
       case 'logexp'

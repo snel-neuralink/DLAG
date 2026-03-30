@@ -59,6 +59,7 @@ function plotFittingProgress(res, varargin)
 freqLL = 1;
 freqParam = 1;
 units = '';
+saveDir = '';
 assignopts(who,varargin);
 
 % Format units for axis labels
@@ -84,6 +85,10 @@ LLcut = res.LLcut(~isnan(res.LLcut));
 plot([1 2 freqLL.*(1:length(LLcut)-2)], LLcut, 'color', colors.grays{1}, 'linewidth', 1.5);
 xlabel('# Iterations');
 ylabel('LL');
+if ~isempty(saveDir)
+    saveDir = fullfile(saveDir, 'LL_curve.png');
+    saveas(gcf, saveDir);
+end
 
 % Cumulative fitting time
 plotIdx = plotIdx + 1;

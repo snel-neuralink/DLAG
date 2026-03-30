@@ -131,7 +131,7 @@ function [estParams,seq,LL,iterTime,D,gams_across,gams_within,err_status,msg,r2_
            
 % Optional arguments
 maxIters      = 1e6;
-tolLL         = 1e-8;
+tolLL         = 1e-6;
 tolParam      = -Inf;
 freqLL        = 10;
 freqParam     = 100;
@@ -159,6 +159,7 @@ assert(length(yDims) == length(xDim_within));
 % Convert maxDelayFrac to units of "time steps", the same units as in
 % DelayMatrix
 currentParams.maxDelay = round(maxDelayFrac*min([seq.T]));
+% currentParams.maxDelay = 100;
 maxDelay = currentParams.maxDelay;                          
 
 % If delays are outside the range (minDelay,maxDelay), then replace them
@@ -336,7 +337,8 @@ for i =  startIter:maxIters
     if i<=2
         LLbase = LLi;
     end
-    if (LLi < LLold)
+    relTol = 1e-5;
+    if (LLi < LLold - relTol * max(1, abs(LLold)))
         err_status = 1;
         msg = sprintf('Error: Data likelihood decreased from %g to %g on iteration %d\n',...
                       LLold, LLi, i);
